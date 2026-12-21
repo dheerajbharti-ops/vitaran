@@ -1,0 +1,361 @@
+/* ============================================================================
+ * VITARAN DESIGN SYSTEM — SIGNAL WAYFINDING TOKENS (Prototype B Approved)
+ * Architectural Signage × Transit Wayfinding × Full-Bleed Colour Bands
+ * Light ("Daylight Terminal") & Dark ("Night Bay Control"), WCAG 2.1 AA >= 4.5:1
+ * ============================================================================ */
+
+:root {
+  /* Light Theme — Daylight Terminal */
+  --v-bg-canvas: #EAE8E3;           /* Architectural Limestone */
+  --v-bg-surface: #FAF9F6;          /* Chalk Sheet */
+  --v-bg-subtle: #E1DED7;           /* Concrete Tint */
+  --v-bg-hover: #D6D2C9;
+  --v-bg-sidebar: #172325;          /* Dark Slate Transit Station Rail */
+  --v-sidebar-hover: #213235;
+  --v-sidebar-active: #D9531E;      /* Burnt Orange Active Bay Block */
+  --v-sidebar-active-fg: #FAF9F6;
+  --v-sidebar-ink: #FAF9F6;
+  --v-sidebar-muted: #A9B7B9;
+
+  /* Architectural Signage Brand & Accents */
+  --v-brand-navy: #0E4749;          /* Deep Signal Teal Anchor (9.8:1 with Chalk) */
+  --v-brand-navy-hover: #093638;
+  --v-brand-navy-tint: #DFECEB;
+  --v-accent-lpg: #D9531E;          /* Burnt Orange Signage Signal */
+  --v-accent-lpg-cta: #B84214;      /* AA White-Text Burnt Orange CTA (5.1:1) */
+  --v-accent-lpg-cta-hover: #99350E;
+  --v-accent-lpg-tint: #FBECE5;
+  --v-plate-bg: #F3C63F;            /* Vehicle Registration Plate Ochre */
+  --v-plate-fg: #111111;
+
+  /* Text Hierarchy (AA-verified on #EAE8E3 Limestone & #FAF9F6 Chalk) */
+  --v-ink-primary: #1A1D1E;         /* 13.9:1 canvas / 15.8:1 surface */
+  --v-ink-secondary: #4E5457;       /* 6.5:1 canvas / 7.4:1 surface */
+  --v-ink-muted: #5C6366;           /* 5.0:1 canvas / 5.7:1 surface */
+  --v-ink-disabled: #8D9396;
+
+  /* Structural Concrete Borders */
+  --v-border: #C8C4BA;
+  --v-border-control: #6B706E;
+
+  /* Semantic Status (AA-verified) */
+  --v-ok: #3C6345;                  /* 6.6:1 with #FAF9F6 */
+  --v-ok-fg: #2B4D33;
+  --v-ok-bg: #E6F0E8;
+  --v-warn: #B87414;
+  --v-warn-fg: #875208;
+  --v-warn-bg: #FBF2E1;
+  --v-danger: #C1292E;              /* Oxide Red Signal (5.2:1 with #FAF9F6) */
+  --v-danger-fg: #9E1E22;
+  --v-danger-bg: #FBEAEA;
+  --v-info: #0E4749;
+  --v-info-fg: #0E4749;
+  --v-info-bg: #DFECEB;
+
+  /* Focus & Shadows (Flat Architectural Signage — Zero Soft Blurs) */
+  --v-focus-ring: #D9531E;
+  --v-shadow-xs: none;
+  --v-shadow-popover: 0 4px 14px rgba(23, 35, 37, 0.16);
+
+  /* Typography */
+  --v-font-sans: "Inter", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Kannada", system-ui, -apple-system, sans-serif;
+  --v-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Scale, Spacing & Sharp 3px Chamfered Signage Geometry */
+  --v-sidebar-w: 248px;
+  --v-topbar-h: 60px;
+  --v-bottom-nav-h: 64px;
+  --v-radius: 3px;
+  --v-input-h: 48px;
+  --v-btn-primary-h: 48px;
+  --v-touch-min: 44px;
+
+  /* Legacy Variable Bridge (all existing views inherit Signal Wayfinding automatically) */
+  --canvas-bg: var(--v-bg-canvas);
+  --sidebar-bg: var(--v-bg-sidebar);
+  --surface: var(--v-bg-surface);
+  --surface-solid: var(--v-bg-surface);
+  --surface-subtle: var(--v-bg-subtle);
+  --surface-hover: var(--v-bg-hover);
+  --glass-bg: var(--v-bg-surface);
+  --glass-bg-strong: var(--v-bg-surface);
+  --glass-bg-heavy: var(--v-bg-surface);
+  --glass-bg-subtle: var(--v-bg-subtle);
+  --glass-border: var(--v-border);
+  --glass-border-outer: var(--v-border);
+  --glass-highlight: none;
+  --glass-shadow: none;
+  --input-bg: var(--v-bg-surface);
+  --table-head-bg: var(--v-bg-subtle);
+  --table-hover-bg: var(--v-bg-hover);
+  --btn-inverse-bg: var(--v-brand-navy);
+  --btn-inverse-fg: #FAF9F6;
+
+  --border-hairline: var(--v-border);
+  --border-strong: var(--v-border-control);
+  --border: var(--v-border);
+
+  --ink-primary: var(--v-ink-primary);
+  --ink-secondary: var(--v-ink-secondary);
+  --ink-muted: var(--v-ink-muted);
+
+  --slate-900: var(--v-ink-primary);
+  --slate-800: #2C3234;
+  --slate-700: var(--v-ink-secondary);
+  --slate-600: var(--v-ink-secondary);
+  --slate-500: var(--v-ink-muted);
+  --slate-400: var(--v-ink-disabled);
+  --slate-300: var(--v-border-control);
+  --slate-200: var(--v-border);
+  --slate-100: var(--v-bg-subtle);
+  --slate-50: var(--v-bg-canvas);
+
+  --navy-950: var(--v-brand-navy);
+  --navy-900: var(--v-brand-navy);
+  --navy-800: var(--v-brand-navy-hover);
+  --navy-700: var(--v-info);
+  --navy-100: var(--v-brand-navy-tint);
+  --apple-blue: var(--v-brand-navy);
+  --apple-blue-hover: var(--v-brand-navy-hover);
+  --apple-blue-tint: var(--v-brand-navy-tint);
+  --btn-primary-bg: var(--v-brand-navy);
+  --btn-primary-hover: var(--v-brand-navy-hover);
+  --btn-success-bg: var(--v-ok);
+  --btn-danger-bg: var(--v-danger);
+  --green-700: var(--v-ok-fg);
+  --green-600: var(--v-ok);
+  --green-100: var(--v-ok-bg);
+  --amber-800: var(--v-warn-fg);
+  --amber-700: var(--v-warn-fg);
+  --amber-500: var(--v-warn);
+  --amber-100: var(--v-warn-bg);
+  --saffron-600: var(--v-accent-lpg-cta);
+  --saffron-500: var(--v-accent-lpg);
+  --saffron-100: var(--v-accent-lpg-tint);
+  --red-700: var(--v-danger-fg);
+  --red-600: var(--v-danger);
+  --red-100: var(--v-danger-bg);
+
+  --sidebar-w: var(--v-sidebar-w);
+  --radius: var(--v-radius);
+  --radius-control: var(--v-radius);
+  --radius-card: var(--v-radius);
+  --radius-pill: 3px;
+  --font-sans: var(--v-font-sans);
+
+  --role-accent: var(--v-accent-lpg);
+  --role-pill-bg: var(--v-brand-navy-tint);
+  --role-pill-fg: var(--v-brand-navy);
+}
+
+/* Independent Dark Theme — Night Bay Control */
+html[data-theme="dark"] {
+  --v-bg-canvas: #0E1315;           /* Obsidian Night Canvas */
+  --v-bg-surface: #161F22;          /* Slate Bay Surface */
+  --v-bg-subtle: #1E2A2E;
+  --v-bg-hover: #26353A;
+  --v-bg-sidebar: #090C0D;          /* Deep Bay Control Rail */
+  --v-sidebar-hover: #162023;
+  --v-sidebar-active: #EB6A34;      /* High-Vis Orange Active Bay */
+  --v-sidebar-active-fg: #0E1315;
+  --v-sidebar-ink: #F2F0EA;
+  --v-sidebar-muted: #9AA6A8;
+
+  --v-brand-navy: #135D5B;          /* Deep Night Teal (6.9:1 AA with Chalk) */
+  --v-brand-navy-hover: #0E4947;
+  --v-brand-navy-tint: #132C2B;
+  --v-accent-lpg: #EB6A34;
+  --v-accent-lpg-cta: #EB6A34;
+  --v-accent-lpg-cta-hover: #F28252;
+  --v-accent-lpg-tint: #331D14;
+
+  --v-ink-primary: #F2F0EA;
+  --v-ink-secondary: #B7C2C4;
+  --v-ink-muted: #93A0A3;
+  --v-ink-disabled: #657275;
+
+  --v-border: #2A383C;
+  --v-border-control: #6D7D82;
+
+  --v-ok: #3B7349;                  /* 5.2:1 with Chalk */
+  --v-ok-fg: #84C893;
+  --v-ok-bg: #142B1B;
+  --v-warn: #DDA044;
+  --v-warn-fg: #EAB664;
+  --v-warn-bg: #2D210E;
+  --v-danger: #B8332E;              /* 5.5:1 AA with Chalk */
+  --v-danger-fg: #F5898C;
+  --v-danger-bg: #361517;
+  --v-info: #2FA8A4;
+  --v-info-fg: #7DD3CF;
+  --v-info-bg: #132A2A;
+
+  --v-focus-ring: #EB6A34;
+  --v-shadow-xs: none;
+  --v-shadow-popover: 0 10px 24px rgba(0, 0, 0, 0.6);
+
+  --slate-800: #D5DCDC;
+  --btn-inverse-bg: #1D6E6B;
+  --btn-inverse-fg: #FAF9F6;
+  --role-pill-bg: #132C2B;
+  --role-pill-fg: #B7C2C4;
+}
+
+/* Pre-hydration OS dark fallback before theme.js initializes */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --v-bg-canvas: #0E1315;
+    --v-bg-surface: #161F22;
+    --v-bg-subtle: #1E2A2E;
+    --v-bg-hover: #26353A;
+    --v-bg-sidebar: #090C0D;
+    --v-sidebar-hover: #162023;
+    --v-sidebar-active: #EB6A34;
+    --v-sidebar-active-fg: #0E1315;
+    --v-sidebar-ink: #F2F0EA;
+    --v-sidebar-muted: #9AA6A8;
+    --v-brand-navy: #135D5B;
+    --v-brand-navy-hover: #0E4947;
+    --v-brand-navy-tint: #132C2B;
+    --v-accent-lpg-cta: #EB6A34;
+    --v-ink-primary: #F2F0EA;
+    --v-ink-secondary: #B7C2C4;
+    --v-ink-muted: #93A0A3;
+    --v-border: #2A383C;
+    --v-border-control: #6D7D82;
+    --v-ok: #4C8559;
+    --v-ok-fg: #84C893;
+    --v-ok-bg: #142B1B;
+    --v-warn-fg: #EAB664;
+    --v-warn-bg: #2D210E;
+    --v-danger: #DE4449;
+    --v-danger-fg: #F5898C;
+    --v-danger-bg: #361517;
+    --v-info-fg: #7DD3CF;
+    --v-info-bg: #132A2A;
+    --v-focus-ring: #EB6A34;
+    --slate-800: #D5DCDC;
+    --btn-inverse-bg: #1D6E6B;
+    --btn-inverse-fg: #FAF9F6;
+  }
+}
+
+/* ============================================================================
+ * RACHATIA (SUPERADMIN) — SYSTEM BACKEND CONTROL PLANE PALETTE
+ * Distinct Carbon / Cool-Steel / Electric-Indigo / Cyan theme, completely
+ * separate from operational LPG Signal Wayfinding colors.
+ * ============================================================================ */
+html[data-view-role="SUPERADMIN"],
+html[data-view-role="SUPERADMIN"][data-theme="light"] {
+  --v-bg-canvas: #E8ECF2;           /* Cool Steel Infrastructure Canvas */
+  --v-bg-surface: #F8FAFC;          /* Crisp Console Panel */
+  --v-bg-subtle: #EEF2F7;           /* Recessed Console Strip */
+  --v-bg-hover: #E2E8F0;
+
+  --v-bg-sidebar: #090D16;          /* Pitch Root Terminal Rail */
+  --v-sidebar-hover: rgba(99, 102, 241, 0.18);
+  --v-sidebar-active: #4F46E5;      /* Electric Indigo Control Accent */
+  --v-sidebar-active-fg: #FFFFFF;
+  --v-sidebar-ink: #CBD5E1;
+  --v-sidebar-muted: #94A3B8;
+
+  --v-brand-navy: #0F172A;          /* Midnight Carbon Command Header */
+  --v-brand-navy-hover: #1E293B;
+  --v-brand-navy-tint: #EEF2FF;
+
+  --v-accent-lpg: #6366F1;          /* Electric Indigo Hairline */
+  --v-accent-lpg-cta: #4F46E5;
+  --v-accent-lpg-cta-hover: #4338CA;
+  --v-accent-lpg-tint: #EEF2FF;
+
+  --v-ink-primary: #0F172A;
+  --v-ink-secondary: #334155;
+  --v-ink-muted: #475569;
+  --v-ink-disabled: #94A3B8;
+
+  --v-border: #CBD5E1;
+  --v-border-control: #94A3B8;
+
+  --v-ok: #059669;
+  --v-ok-fg: #065F46;
+  --v-ok-bg: #ECFDF5;
+  --v-warn: #D97706;
+  --v-warn-fg: #92400E;
+  --v-warn-bg: #FFFBEB;
+  --v-danger: #DC2626;
+  --v-danger-fg: #991B1B;
+  --v-danger-bg: #FEF2F2;
+  --v-info: #0284C7;
+  --v-info-fg: #075985;
+  --v-info-bg: #F0F9FF;
+
+  --v-focus-ring: #6366F1;
+
+  --canvas-bg: var(--v-bg-canvas);
+  --surface-solid: var(--v-bg-surface);
+  --surface-subtle: var(--v-bg-subtle);
+  --ink-primary: var(--v-ink-primary);
+  --ink-secondary: var(--v-ink-secondary);
+  --ink-muted: var(--v-ink-muted);
+  --border-hairline: var(--v-border);
+  --border-control: var(--v-border-control);
+  --role-band: var(--v-brand-navy);
+  --role-band-tint: var(--v-brand-navy-tint);
+  --role-accent: var(--v-accent-lpg);
+  --role-pill-bg: #E0E7FF;
+  --role-pill-fg: #312E81;
+  --slate-800: #1E293B;
+  --btn-inverse-bg: #4F46E5;
+  --btn-inverse-fg: #FFFFFF;
+}
+
+html[data-view-role="SUPERADMIN"][data-theme="dark"] {
+  --v-bg-canvas: #070A12;           /* Deep Root Carbon */
+  --v-bg-surface: #0F172A;          /* Slate Console Surface */
+  --v-bg-subtle: #162033;
+  --v-bg-hover: #1E293B;
+
+  --v-bg-sidebar: #04070D;          /* Ultra-Dark Terminal Rail */
+  --v-sidebar-hover: rgba(99, 102, 241, 0.2);
+  --v-sidebar-active: #6366F1;
+  --v-sidebar-active-fg: #FFFFFF;
+  --v-sidebar-ink: #E2E8F0;
+  --v-sidebar-muted: #94A3B8;
+
+  --v-brand-navy: #1E1B4B;          /* Deep Indigo Command Bar */
+  --v-brand-navy-hover: #312E81;
+  --v-brand-navy-tint: #1E1B4B;
+
+  --v-accent-lpg: #22D3EE;          /* Cyan System Telemetry Accent */
+  --v-accent-lpg-cta: #6366F1;
+  --v-accent-lpg-cta-hover: #818CF8;
+  --v-accent-lpg-tint: #0E2936;
+
+  --v-ink-primary: #F1F5F9;
+  --v-ink-secondary: #CBD5E1;
+  --v-ink-muted: #94A3B8;
+  --v-ink-disabled: #475569;
+
+  --v-border: #1E293B;
+  --v-border-control: #334155;
+
+  --v-ok: #10B981;
+  --v-ok-fg: #6EE7B7;
+  --v-ok-bg: #064E3B;
+  --v-warn: #F59E0B;
+  --v-warn-fg: #FCD34D;
+  --v-warn-bg: #451A03;
+  --v-danger: #EF4444;
+  --v-danger-fg: #FCA5A5;
+  --v-danger-bg: #450A0A;
+  --v-info: #22D3EE;
+  --v-info-fg: #67E8F9;
+  --v-info-bg: #083344;
+
+  --v-focus-ring: #22D3EE;
+  --role-pill-bg: #1E1B4B;
+  --role-pill-fg: #C7D2FE;
+  --slate-800: #E2E8F0;
+  --btn-inverse-bg: #6366F1;
+  --btn-inverse-fg: #FFFFFF;
+}

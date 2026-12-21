@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Vitaran Flame Shield">
+  <rect width="120" height="120" rx="26" fill="#0F2942"/>
+  <path d="M60 16 L98 32 V62 C98 84 81 99 60 106 C39 99 22 84 22 62 V32 Z" fill="none" stroke="#38BDF8" stroke-width="3.5"/>
+  <path d="M60 30 C73 46 78 58 74.5 68 C71.5 76.5 66 80 60 80 C54 80 48.5 76.5 45.5 68 C42 58 47 46 60 30 Z" fill="#F97316"/>
+  <path d="M60 45 C67.5 55 70 62 68 69 C66.5 74 63.5 76 60 76 C56.5 76 53.5 74 52 69 C50 62 52.5 55 60 45 Z" fill="#FEF08A"/>
+</svg>

@@ -1,0 +1,876 @@
+/* ============================================================================
+ * VITARAN HANDOVER & TAKEOVER MODULE — SIGNAL WAYFINDING (PROTOTYPE B)
+ * Scoped .ho-* stylesheet for Daylight Terminal (Light) & Night Bay Control (Dark)
+ * Sharp 3px architectural signage geometry, full-bleed bands, 8-step track,
+ * 5-counter telemetry strip, ruled tables, >=48px tactile controls, and B&W A4 print.
+ * ============================================================================ */
+
+:root {
+  --ho-band-subtle: #EAE8E3;       /* Limestone */
+  --ho-surface: #FAF9F6;           /* Chalk */
+  --ho-teal: #0E4749;              /* Deep Teal */
+  --ho-teal-hover: #093638;
+  --ho-teal-tint: #DFECEB;
+  --ho-orange: #D9531E;            /* Burnt Orange signage accent */
+  --ho-orange-cta: #B84214;        /* AA white-text CTA */
+  --ho-orange-tint: #FBECE5;
+  --ho-ink: #1A1D1E;               /* Charcoal Ink */
+  --ho-ink-muted: #4E5457;
+  --ho-red: #C1292E;               /* Oxide Red critical/discrepancy */
+  --ho-red-tint: #FBEAEA;
+  --ho-olive: #3C6345;             /* Muted Olive verified/completed */
+  --ho-olive-tint: #E6F0E8;
+  --ho-border: #C8C4BA;            /* Concrete border */
+  --ho-border-strong: #6B706E;
+  --ho-radius: 3px;
+  --ho-touch-h: 48px;
+}
+
+html[data-theme="dark"] {
+  --ho-band-subtle: #0E1315;       /* Obsidian */
+  --ho-surface: #161F22;           /* Slate Bay */
+  --ho-teal: #1D6E6B;              /* Luminous Teal */
+  --ho-teal-hover: #175957;
+  --ho-teal-tint: #132C2B;
+  --ho-orange: #EB6A34;            /* High-Vis Orange */
+  --ho-orange-cta: #EB6A34;
+  --ho-orange-tint: #331D14;
+  --ho-ink: #F2F0EA;               /* Illuminated Chalk Ink */
+  --ho-ink-muted: #B7C2C4;
+  --ho-red: #DE4449;               /* Signal Crimson */
+  --ho-red-tint: #361517;
+  --ho-olive: #4C8559;             /* Olive Phosphor */
+  --ho-olive-tint: #142B1B;
+  --ho-border: #2A383C;            /* Concrete dark */
+  --ho-border-strong: #6D7D82;
+}
+
+/* Root Shell — Prevents horizontal document overflow at all viewports */
+.ho-shell,
+.ho-shell * {
+  box-sizing: border-box;
+}
+
+.ho-shell {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+  color: var(--ho-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Edge-to-Edge Full-Bleed Header & Alert Bands */
+.ho-hero-band {
+  width: 100%;
+  background: var(--ho-teal);
+  color: #FAF9F6;
+  border-radius: var(--ho-radius);
+  border-bottom: 4px solid var(--ho-orange);
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ho-hero-band.is-bleed {
+  margin-left: calc(-1 * clamp(12px, 2vw, 24px));
+  margin-right: calc(-1 * clamp(12px, 2vw, 24px));
+  width: calc(100% + 2 * clamp(12px, 2vw, 24px));
+  border-radius: 0;
+  padding-left: clamp(14px, 2.5vw, 28px);
+  padding-right: clamp(14px, 2.5vw, 28px);
+}
+
+.ho-hero-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #DFECEB;
+  margin-bottom: 4px;
+}
+
+.ho-hero-title {
+  margin: 0;
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: #FAF9F6;
+}
+
+.ho-hero-sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: #DFECEB;
+  line-height: 1.4;
+}
+
+.ho-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ho-ref-plate {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: #FAF9F6;
+  color: #0E4749;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border-radius: var(--ho-radius);
+  border: 1px solid #0E4749;
+}
+
+html[data-theme="dark"] .ho-ref-plate {
+  background: #0E1315;
+  color: #F2F0EA;
+  border-color: #2A383C;
+}
+
+.ho-alert-band {
+  width: 100%;
+  background: var(--ho-red);
+  color: #FAF9F6;
+  border-radius: var(--ho-radius);
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-left: 5px solid #FAF9F6;
+}
+
+.ho-alert-band.is-warn {
+  background: var(--ho-orange);
+  color: #FAF9F6;
+}
+
+.ho-alert-band.is-ok {
+  background: var(--ho-olive);
+  color: #FAF9F6;
+}
+
+.ho-alert-band.is-subtle {
+  background: var(--ho-band-subtle);
+  color: var(--ho-ink);
+  border: 1px solid var(--ho-border);
+  border-left: 5px solid var(--ho-teal);
+}
+
+html[data-theme="dark"] .ho-alert-band.is-warn {
+  color: #0E1315;
+  border-left-color: #0E1315;
+}
+
+/* Numbered 8-Step Signage Track */
+.ho-stepper {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0;
+  background: var(--ho-surface);
+  border: 1px solid var(--ho-border);
+  border-radius: var(--ho-radius);
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+.ho-step-pill {
+  appearance: none;
+  background: var(--ho-surface);
+  color: var(--ho-ink);
+  border: 0;
+  border-right: 1px solid var(--ho-border);
+  border-radius: 0;
+  padding: 10px 8px;
+  min-height: var(--ho-touch-h);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  min-width: 0;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.ho-step-pill:last-child {
+  border-right: 0;
+}
+
+.ho-step-pill:hover:not(:disabled) {
+  background: var(--ho-band-subtle);
+}
+
+.ho-step-pill:disabled,
+.ho-step-pill.is-locked {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.ho-step-num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ho-radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ho-band-subtle);
+  color: var(--ho-ink);
+  border: 1px solid var(--ho-border-strong);
+  font-size: 11px;
+  font-weight: 900;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.ho-step-label {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.ho-step-pill.is-active {
+  background: var(--ho-orange);
+  color: #FAF9F6;
+  border-right-color: rgba(255, 255, 255, 0.25);
+}
+
+.ho-step-pill.is-active .ho-step-num {
+  background: #1A1D1E;
+  color: #FAF9F6;
+  border-color: #1A1D1E;
+}
+
+html[data-theme="dark"] .ho-step-pill.is-active {
+  background: var(--ho-orange);
+  color: #0E1315;
+}
+
+html[data-theme="dark"] .ho-step-pill.is-active .ho-step-num {
+  background: #0E1315;
+  color: #EB6A34;
+  border-color: #0E1315;
+}
+
+.ho-step-pill.is-done {
+  background: var(--ho-olive-tint);
+  color: var(--ho-ink);
+}
+
+.ho-step-pill.is-done .ho-step-num {
+  background: var(--ho-olive);
+  color: #FAF9F6;
+  border-color: var(--ho-olive);
+}
+
+.ho-step-pill.is-discrepancy .ho-step-num {
+  background: var(--ho-red);
+  color: #FAF9F6;
+  border-color: var(--ho-red);
+}
+
+/* 5-Counter Telemetry Strip */
+.ho-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: var(--ho-surface);
+  border: 1px solid var(--ho-border);
+  border-top: 3px solid var(--ho-teal);
+  border-radius: var(--ho-radius);
+  overflow: hidden;
+  width: 100%;
+}
+
+.ho-stat-cell {
+  padding: 12px 14px;
+  border-right: 1px solid var(--ho-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ho-stat-cell:last-child {
+  border-right: 0;
+}
+
+.ho-stat-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ho-ink-muted);
+}
+
+.ho-stat-val {
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--ho-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ho-stat-sub {
+  font-size: 11.5px;
+  color: var(--ho-ink-muted);
+}
+
+.ho-stat-cell.is-teal {
+  border-bottom: 3px solid var(--ho-teal);
+}
+
+.ho-stat-cell.is-orange .ho-stat-val {
+  color: var(--ho-orange);
+}
+
+.ho-stat-cell.is-olive .ho-stat-val {
+  color: var(--ho-olive);
+}
+
+.ho-stat-cell.is-red {
+  background: var(--ho-red-tint);
+}
+
+.ho-stat-cell.is-red .ho-stat-val {
+  color: var(--ho-red);
+}
+
+/* Ruled Architectural Panels & Subtle Limestone Bands */
+.ho-panel {
+  background: var(--ho-surface);
+  border: 1px solid var(--ho-border);
+  border-radius: var(--ho-radius);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.ho-band {
+  background: var(--ho-band-subtle);
+  border: 1px solid var(--ho-border);
+  border-radius: var(--ho-radius);
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.ho-band-head {
+  background: var(--ho-band-subtle);
+  border-bottom: 1px solid var(--ho-border);
+  padding: 11px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ho-band-head.is-teal {
+  background: var(--ho-teal);
+  color: #FAF9F6;
+  border-bottom: 2px solid var(--ho-orange);
+}
+
+.ho-band-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.ho-panel-body {
+  padding: 16px;
+  min-width: 0;
+}
+
+/* Clean Ruled Category & Authority Tables */
+.ho-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-top: 1px solid var(--ho-border);
+  border-bottom: 1px solid var(--ho-border);
+  background: var(--ho-surface);
+}
+
+.ho-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+  color: var(--ho-ink);
+}
+
+.ho-table thead th {
+  background: var(--ho-band-subtle);
+  color: var(--ho-ink);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--ho-border-strong);
+  border-right: 1px solid var(--ho-border);
+  white-space: nowrap;
+}
+
+.ho-table thead th:last-child {
+  border-right: 0;
+}
+
+.ho-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ho-border);
+  border-right: 1px solid var(--ho-border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.ho-table tbody td:last-child {
+  border-right: 0;
+}
+
+.ho-table tbody tr:hover {
+  background: var(--ho-band-subtle);
+}
+
+.ho-table tbody tr.is-excluded {
+  opacity: 0.78;
+  background: var(--ho-band-subtle);
+}
+
+.ho-table tbody tr.is-discrepancy {
+  background: var(--ho-red-tint);
+}
+
+.ho-table tbody tr.is-acknowledged {
+  background: var(--ho-olive-tint);
+}
+
+/* Signage Badges & Status Pills (3px sharp geometry) */
+.ho-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--ho-radius);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--ho-border-strong);
+  background: var(--ho-band-subtle);
+  color: var(--ho-ink);
+  white-space: nowrap;
+}
+
+.ho-badge.is-teal {
+  background: var(--ho-teal-tint);
+  border-color: var(--ho-teal);
+  color: var(--ho-teal);
+}
+
+html[data-theme="dark"] .ho-badge.is-teal {
+  color: #8DE0DC;
+}
+
+.ho-badge.is-orange {
+  background: var(--ho-orange-tint);
+  border-color: var(--ho-orange);
+  color: var(--ho-orange);
+}
+
+.ho-badge.is-olive {
+  background: var(--ho-olive-tint);
+  border-color: var(--ho-olive);
+  color: var(--ho-olive);
+}
+
+html[data-theme="dark"] .ho-badge.is-olive {
+  color: #84C893;
+}
+
+.ho-badge.is-red {
+  background: var(--ho-red-tint);
+  border-color: var(--ho-red);
+  color: var(--ho-red);
+}
+
+/* Tactile >= 48px Form Controls & Action Buttons */
+.ho-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ho-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ho-field.is-span-2 {
+  grid-column: span 2;
+}
+
+.ho-field.is-span-full {
+  grid-column: 1 / -1;
+}
+
+.ho-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ho-ink);
+}
+
+.ho-input,
+.ho-select,
+.ho-textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ho-touch-h);
+  padding: 10px 12px;
+  border-radius: var(--ho-radius);
+  border: 1px solid var(--ho-border-strong);
+  background: var(--ho-surface);
+  color: var(--ho-ink);
+  font-family: inherit;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.ho-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.ho-input:focus,
+.ho-select:focus,
+.ho-textarea:focus,
+.ho-btn:focus-visible,
+.ho-step-pill:focus-visible {
+  outline: 2px solid var(--ho-orange);
+  outline-offset: 1px;
+}
+
+.ho-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ho-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ho-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--ho-touch-h);
+  padding: 10px 18px;
+  border-radius: var(--ho-radius);
+  border: 1px solid var(--ho-border-strong);
+  background: var(--ho-surface);
+  color: var(--ho-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ho-btn:hover:not(:disabled) {
+  background: var(--ho-band-subtle);
+}
+
+.ho-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ho-btn-primary {
+  background: var(--ho-teal);
+  border-color: var(--ho-teal);
+  color: #FAF9F6;
+}
+
+.ho-btn-primary:hover:not(:disabled) {
+  background: var(--ho-teal-hover);
+  border-color: var(--ho-teal-hover);
+}
+
+.ho-btn-accent {
+  background: var(--ho-orange-cta);
+  border-color: var(--ho-orange-cta);
+  color: #FAF9F6;
+}
+
+html[data-theme="dark"] .ho-btn-accent {
+  color: #0E1315;
+}
+
+.ho-btn-ok {
+  background: var(--ho-olive);
+  border-color: var(--ho-olive);
+  color: #FAF9F6;
+}
+
+.ho-btn-danger {
+  background: var(--ho-red);
+  border-color: var(--ho-red);
+  color: #FAF9F6;
+}
+
+.ho-btn-outline {
+  background: var(--ho-surface);
+  border-color: var(--ho-border-strong);
+  color: var(--ho-ink);
+}
+
+.ho-check-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--ho-touch-h);
+  padding: 8px 12px;
+  border: 1px solid var(--ho-border);
+  border-radius: var(--ho-radius);
+  background: var(--ho-surface);
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.ho-check-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ho-teal);
+  flex-shrink: 0;
+}
+
+/* Onboarding Checklist & Signature Preview Grid */
+.ho-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ho-sig-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ho-sig-card {
+  background: var(--ho-surface);
+  border: 1px solid var(--ho-border);
+  border-top: 3px solid var(--ho-teal);
+  border-radius: var(--ho-radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 118px;
+  min-width: 0;
+}
+
+/* ============================================================================
+ * RESPONSIVE BREAKPOINTS (<640px, 640-1023px, >=1024px)
+ * ============================================================================ */
+
+@media (min-width: 1024px) {
+  .ho-stepper {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .ho-stat-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .ho-stepper {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ho-step-pill {
+    border-bottom: 1px solid var(--ho-border);
+  }
+  .ho-step-pill:nth-child(4n) {
+    border-right: 0;
+  }
+  .ho-step-pill:nth-last-child(-n + 4) {
+    border-bottom: 0;
+  }
+  .ho-stat-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ho-stat-cell {
+    border-bottom: 1px solid var(--ho-border);
+  }
+  .ho-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ho-sig-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .ho-hero-band {
+    padding: 14px;
+  }
+  .ho-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ho-step-pill {
+    border-bottom: 1px solid var(--ho-border);
+  }
+  .ho-step-pill:nth-child(2n) {
+    border-right: 0;
+  }
+  .ho-step-pill:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .ho-stat-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ho-stat-cell {
+    border-bottom: 1px solid var(--ho-border);
+  }
+  .ho-stat-cell:last-child {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .ho-form-grid,
+  .ho-check-grid,
+  .ho-sig-grid {
+    grid-template-columns: 1fr;
+  }
+  .ho-field.is-span-2 {
+    grid-column: span 1;
+  }
+  .ho-btn-group,
+  .ho-btn-group .ho-btn {
+    width: 100%;
+  }
+}
+
+/* ============================================================================
+ * FORMAL B&W A4 PRINT RULES (Handover Certificate + Annexures + Wet Signatures)
+ * ============================================================================ */
+
+.ho-page-break {
+  page-break-before: always;
+  break-before: page;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm 10mm 14mm 10mm;
+  @bottom-left {
+    content: "Vitaran LPG Agency — Handing / Taking Over Certificate";
+    font-size: 8pt;
+    color: #000;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-size: 8pt;
+    color: #000;
+  }
+}
+
+@media print {
+  .ho-no-print,
+  .ho-stepper,
+  .ho-stat-strip,
+  .ho-hero-band,
+  .ho-alert-band,
+  .ho-actions-row,
+  .ho-btn,
+  button.ho-btn {
+    display: none !important;
+  }
+
+  .ho-page-break {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .ho-cert-doc,
+  .ho-cert-doc * {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .ho-cert-doc {
+    border: 1.5px solid #000 !important;
+    padding: 8mm !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  .ho-cert-table th,
+  .ho-cert-table td {
+    border: 1px solid #000 !important;
+    padding: 4px 6px !important;
+    font-size: 9pt !important;
+  }
+
+  .ho-cert-table th {
+    background: #e8e8e8 !important;
+    font-weight: 700 !important;
+  }
+
+  .ho-cert-sig-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    break-inside: avoid !important;
+  }
+
+  .ho-cert-sig-box {
+    border: 1px solid #000 !important;
+    break-inside: avoid !important;
+    min-height: 118px !important;
+  }
+
+  .ho-cert-annexure,
+  .ho-cert-footer {
+    break-inside: avoid !important;
+  }
+}

@@ -1,0 +1,146 @@
+/* ============================================================================
+   VITARAN HIGH-CONTRAST BLACK & WHITE A4 @media print STYLESHEET
+   Guarantees solid white paper & sharp black ink even when Dark Glass is active.
+   ============================================================================ */
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@page landscapePage {
+  size: A4 landscape;
+  margin: 9mm;
+}
+
+@media print {
+  * {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    background: #fff !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  .no-print,
+  #vitaran-splash,
+  #vitaran-drawer,
+  #vitaran-drawer-backdrop,
+  .glass-drawer,
+  .drawer-backdrop,
+  .vitaran-sticky-chrome,
+  .vitaran-role-band,
+  .role-hairline,
+  .chrome-status-row,
+  .wf-pipeline,
+  .sub-tasks-strip,
+  .app-sidebar,
+  .app-topbar,
+  .mobile-bottom-nav,
+  .topbar,
+  .topbar-popover,
+  .v-summary-bar,
+  .v-attention-strip,
+  .calm-critical-bar,
+  .calm-page-header,
+  .calm-wb-rail,
+  .calm-step-bar,
+  .page-header-actions,
+  .nav-strip,
+  .alerts-strip,
+  .focus-strip,
+  .sub-seg-bar,
+  .tabs,
+  .tabs-bar,
+  .hero-banner,
+  .head-tools-menu,
+  .toast-container,
+  .modal-backdrop,
+  button,
+  .btn {
+    display: none !important;
+  }
+
+  .app-main {
+    margin-left: 0 !important;
+  }
+
+  .page-wrap {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .card {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body.print-mode-landscape .print-sheet {
+    page: landscapePage;
+  }
+
+  .print-sheet {
+    border: 1.5px solid #000 !important;
+    padding: 8mm !important;
+    margin: 0 !important;
+    width: 100% !important;
+    background: #fff !important;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #000 !important;
+    padding: 4px 6px !important;
+    font-size: 9pt !important;
+  }
+  .print-table th {
+    background: #e8e8e8 !important;
+  }
+
+  .sig-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    break-inside: avoid;
+  }
+  .sig-grid-4 {
+    grid-template-columns: repeat(4, 1fr) !important;
+    break-inside: avoid;
+  }
+  .sig-box {
+    border: 1px solid #000 !important;
+    break-inside: avoid;
+  }
+
+  .page-break {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  body.printing-standalone-doc #app {
+    display: none !important;
+  }
+
+  #vitaran-standalone-print-host {
+    display: block !important;
+    width: 100% !important;
+  }
+}
+
+#vitaran-standalone-print-host {
+  display: none;
+}

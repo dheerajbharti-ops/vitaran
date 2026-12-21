@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Vitaran Emblem">
+  <rect width="120" height="120" rx="26" fill="#0F2942"/>
+  <circle cx="60" cy="60" r="44" fill="none" stroke="#38BDF8" stroke-width="3.5" opacity="0.85"/>
+  <path d="M60 22 C76 42 82 56 78 68 C74.5 78.5 67.5 84 60 84 C52.5 84 45.5 78.5 42 68 C38 56 44 42 60 22 Z" fill="#F97316"/>
+  <path d="M60 40 C69 52 72 61 69.5 69 C67.5 75.5 64 78.5 60 78.5 C56 78.5 52.5 75.5 50.5 69 C48 61 51 52 60 40 Z" fill="#FDE047"/>
+  <circle cx="60" cy="94" r="4" fill="#38BDF8"/>
+</svg>

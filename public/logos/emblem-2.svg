@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Vitaran Hex Flame">
+  <rect width="120" height="120" rx="26" fill="#0E4749"/>
+  <polygon points="60,14 100,37 100,83 60,106 20,83 20,37" fill="none" stroke="#5EEAD4" stroke-width="3.5"/>
+  <path d="M60 30 C74 47 78 59 75 69 C72 77 66 81 60 81 C54 81 48 77 45 69 C42 59 46 47 60 30 Z" fill="#FB923C"/>
+  <path d="M60 47 C67 56 69 63 67 69.5 C65.5 74 63 76 60 76 C57 76 54.5 74 53 69.5 C51 63 53 56 60 47 Z" fill="#FDE047"/>
+</svg>

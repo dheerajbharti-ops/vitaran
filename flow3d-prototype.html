@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <title>Vitaran 3D Operational Twin — VITARAN Diorama Prototype</title>
+    <link rel="icon" type="image/png" href="/vitaran-logo.svg" />
+    <link rel="stylesheet" href="/src/prototype/flow3d.css" />
+  </head>
+  <body class="flow3d-standalone-body">
+    <div id="app-shell" class="flow3d-shell" data-theme="light">
+      <div id="canvas-stage" class="canvas-stage">
+        <canvas id="webgl-canvas" class="webgl-canvas" aria-label="Vitaran 3D Operational Twin Diorama"></canvas>
+      </div>
+
+      <div id="station-labels-layer" class="station-labels-layer" aria-label="3D Station Badges"></div>
+
+      <div id="webgl-error-banner" class="webgl-error-banner hidden" role="alert">
+        <div class="webgl-error-card">
+          <h2>WebGL Renderer Unavailable</h2>
+          <p id="webgl-error-message">
+            Unable to initialize the 3D WebGL context in this browser. Please enable hardware acceleration or use a WebGL-capable browser.
+          </p>
+        </div>
+      </div>
+
+      <header id="hud-topbar" class="hud-topbar">
+        <div class="topbar-brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div class="brand-text">
+            <h1 class="brand-title">Vitaran 3D Operational Twin</h1>
+            <span id="topbar-live-meta" class="brand-subtitle">08:00 IST • Agency Opening</span>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="control-group" role="group" aria-label="Simulation Playback">
+            <button id="btn-play-pause" type="button" class="hud-btn hud-btn-primary" title="Play or Pause simulation (Space)">
+              <span id="play-pause-icon" aria-hidden="true">&#9208;</span>
+              <span id="play-pause-label">Pause</span>
+            </button>
+            <div class="speed-group" role="group" aria-label="Playback Speed">
+              <button type="button" class="hud-btn hud-btn-chip speed-btn" data-speed="0.5">0.5&times;</button>
+              <button type="button" class="hud-btn hud-btn-chip speed-btn is-active" data-speed="1">1&times;</button>
+              <button type="button" class="hud-btn hud-btn-chip speed-btn" data-speed="2">2&times;</button>
+            </div>
+          </div>
+
+          <div class="control-group" role="group" aria-label="Camera Presets">
+            <button type="button" class="hud-btn hud-btn-chip preset-btn is-active" data-preset="overview">Overview</button>
+            <button type="button" class="hud-btn hud-btn-chip preset-btn" data-preset="office">Office</button>
+            <button type="button" class="hud-btn hud-btn-chip preset-btn" data-preset="godown">Godown</button>
+            <button type="button" class="hud-btn hud-btn-chip preset-btn" data-preset="fleet">Fleet</button>
+            <button type="button" class="hud-btn hud-btn-chip preset-btn" data-preset="top">Top</button>
+          </div>
+
+          <div class="control-group" role="group" aria-label="Scene Operations">
+            <button id="btn-shutters-mode" type="button" class="hud-btn hud-btn-chip" title="Toggle Rolling Shutters Auto (by IST phase) or Forced Closed">
+              Shutters: Auto
+            </button>
+            <button id="btn-toggle-absent" type="button" class="hud-btn hud-btn-chip" title="Simulate Secondary Cover Ghost for Billing &amp; Godown desks">
+              <span>Simulate Cover</span>
+              <span id="absent-status-pill" class="inline-status-pill">All On</span>
+            </button>
+          </div>
+
+          <div class="control-group" role="group" aria-label="Role Fill Perspective">
+            <label for="select-demo-role" class="sr-only">Role Fill View</label>
+            <select id="select-demo-role" class="hud-role-select" title="Preview Where Each Role Must Fill in 3D">
+              <option value="AGENCY_HEAD">Role: Agency Head</option>
+              <option value="OPS_MANAGER">Role: Manager</option>
+              <option value="SHIFT_SUPERVISOR">Role: Supervisor</option>
+              <option value="BILLING_CLERK">Role: Billing Clerk</option>
+              <option value="ACCOUNTS">Role: Accounts</option>
+              <option value="GODOWN_KEEPER">Role: Godown Keeper</option>
+              <option value="DRIVER">Role: Driver / Delivery</option>
+              <option value="MECHANIC">Role: Mechanic</option>
+              <option value="BOARD_CHAIR">Role: Board Chair (Read-Only)</option>
+            </select>
+          </div>
+
+          <div class="control-group" role="group" aria-label="View Density &amp; Mode">
+            <button id="btn-labels-mode" type="button" class="hud-btn hud-btn-chip" title="Cycle floating station boxes: Compact, Hidden, or Full">
+              Boxes: Compact
+            </button>
+            <button id="btn-hud-compress" type="button" class="hud-btn hud-btn-chip" title="Compress or Expand overlay panels for an unobstructed 3D view">
+              Compress
+            </button>
+            <button id="btn-theme-toggle" type="button" class="hud-btn" title="Toggle Light or Dark 3D Scene">
+              <span id="theme-toggle-label">Dark Mode</span>
+            </button>
+            <button id="btn-cpo-modal" type="button" class="hud-btn hud-btn-accent">
+              <span>Review Queue</span>
+              <span id="cpo-queue-count" class="queue-pill">0</span>
+            </button>
+            <div class="flow3d-mode-switch" role="group" aria-label="Live Activity vs Demo Walkthrough">
+              <button id="btn-mode-live" type="button" class="mode-pill-btn" title="Show current live activity right now">● LIVE</button>
+              <button id="btn-mode-demo" type="button" class="mode-pill-btn is-active" title="Interactive day-long demo walkthrough">▶ DEMO</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div id="hud-hint-chip" class="hud-hint-chip">
+        <span>Drag to orbit &bull; Scroll to zoom &bull; Click stations, vehicles, or flow arcs &bull; Space to Play/Pause</span>
+      </div>
+
+      <aside id="inspector-drawer" class="inspector-drawer" aria-label="Station and Flow Inspector" aria-hidden="true">
+        <div class="drawer-header">
+          <div class="drawer-title-wrap">
+            <div id="drawer-station-pill" class="drawer-station-pill">Station</div>
+            <h2 id="drawer-title" class="drawer-title">Select a Station</h2>
+            <p id="drawer-subtitle" class="drawer-subtitle">Click any 3D building, vehicle, or flow arc to inspect operations.</p>
+          </div>
+          <button id="btn-close-drawer" type="button" class="hud-btn hud-btn-icon" aria-label="Close Inspector Drawer">&times;</button>
+        </div>
+
+        <nav class="drawer-tabs" role="tablist" aria-label="Inspector Tabs">
+          <button type="button" class="drawer-tab is-active" role="tab" aria-selected="true" data-tab="reports">
+            Reports &amp; Validations
+          </button>
+          <button type="button" class="drawer-tab" role="tab" aria-selected="false" data-tab="formats">
+            Detailed Formats &amp; Input
+          </button>
+          <button type="button" class="drawer-tab" role="tab" aria-selected="false" data-tab="suggest">
+            Insert Suggestion / Change
+          </button>
+        </nav>
+
+        <div id="drawer-body" class="drawer-body"></div>
+      </aside>
+
+      <section id="hud-bottom-timeline" class="hud-bottom-timeline" aria-label="Operational Timeline Scrubber">
+        <div id="phase-pills-row" class="phase-pills-row" role="tablist" aria-label="IST Operational Phases"></div>
+
+        <div class="scrubber-row">
+          <label for="timeline-scrubber" class="scrubber-time-label">
+            <span id="scrubber-time-readout">08:00 IST</span>
+          </label>
+          <input
+            id="timeline-scrubber"
+            class="timeline-scrubber"
+            type="range"
+            min="480"
+            max="1110"
+            step="1"
+            value="480"
+            aria-label="Scrub operational time of day"
+          />
+          <button id="btn-live-now" type="button" class="hud-btn hud-btn-chip hidden" title="Jump to current IST operational stage">Live Now</button>
+          <span class="scrubber-bounds">08:00 &ndash; 18:30</span>
+        </div>
+
+        <div id="live-pulse-strip" class="live-pulse-strip hidden" aria-label="Current Agency Status"></div>
+
+        <div id="role-fill-strip" class="role-fill-strip" aria-label="Where You Must Fill"></div>
+
+        <div id="phase-summary-banner" class="phase-summary-banner">
+          <strong id="phase-summary-title">Opening</strong>
+          <span id="phase-summary-text">Loading operational timeline...</span>
+        </div>
+      </section>
+
+      <div id="cpo-modal-backdrop" class="cpo-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cpo-modal-title">
+        <div id="cpo-modal" class="cpo-modal">
+          <div class="modal-header">
+            <div>
+              <span class="modal-eyebrow">Improvement Review</span>
+              <h2 id="cpo-modal-title" class="modal-title">Improvement Review &amp; Build Clearance</h2>
+            </div>
+            <button id="btn-close-modal" type="button" class="hud-btn hud-btn-icon" aria-label="Close review">&times;</button>
+          </div>
+
+          <div class="modal-actions">
+            <button id="btn-run-triage" type="button" class="hud-btn hud-btn-primary">
+              Run End-of-Day Improvement Review
+            </button>
+            <button id="btn-approve-build" type="button" class="hud-btn hud-btn-ok">
+              Approve EOD Build Go-Ahead
+            </button>
+            <button id="btn-export-json" type="button" class="hud-btn">
+              Export Review JSON
+            </button>
+            <button id="btn-reset-pins" type="button" class="hud-btn hud-btn-danger-ghost">
+              Reset Sample Pins
+            </button>
+          </div>
+
+          <div id="cpo-summary-strip" class="cpo-summary-strip"></div>
+          <div id="cpo-clearance-banner" class="cpo-clearance-banner hidden"></div>
+          <div id="cpo-queue-list" class="cpo-queue-list"></div>
+        </div>
+      </div>
+
+      <div id="person-tooltip" class="person-tooltip hidden" role="status" aria-live="off"></div>
+
+      <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="/src/prototype/flow3dPrototype.js"></script>
+  </body>
+</html>

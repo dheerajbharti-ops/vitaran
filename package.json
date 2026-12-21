@@ -1,0 +1,25 @@
+{
+  "name": "vitaran-operations-portal",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "description": "Vitaran LPG Agency (VITARAN) — Zero-Cost, Zero-Trust Indane LPG Operations & Compliance Portal",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sb:check": "bash scripts/supabase-sync.sh check",
+    "sb:login": "bash scripts/supabase-sync.sh login",
+    "sb:db-push": "bash scripts/supabase-sync.sh db-push",
+    "sb:deploy-fn": "bash scripts/supabase-sync.sh deploy-fn manage-staff",
+    "sb:sync": "bash scripts/supabase-sync.sh all"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
