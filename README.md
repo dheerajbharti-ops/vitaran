@@ -23,6 +23,33 @@ A mobile-first, zero-cost (`$0/month`), database-enforced **Zero-Trust Operation
 
 ## 1. Architecture & Security Highlights ($0/Month Stack)
 
+```text
+ Phones in the field / office desk                 Cloudflare Pages (free)
+ ┌────────────────────────────────┐   HTTPS      ┌─────────────────────────────┐
+ │ Delivery staff · Godown keeper │ ───────────> │ Static Vite build (PWA)     │
+ │ Billing clerk · Manager · Head │ <─────────── │ CSP script-src 'self',      │
+ └────────────────────────────────┘              │ no CDNs, noindex headers    │
+                │                                └─────────────────────────────┘
+                │ Supabase JS (anon key + user session)
+                v
+ ┌──────────────────────────────── Supabase (free) ─────────────────────────────┐
+ │ Auth: mobile number + password ──> roles: Head > Manager > Staff             │
+ │                                                                               │
+ │ PostgreSQL with row-level security on every table                            │
+ │   deliveries ─> cash/UPI settlement ─> end-of-day stock lock ─> registers    │
+ │   godown stock & empties · vehicles & papers · staff handover · audit log    │
+ │                                                                               │
+ │ Edge Functions: staff management and resets, form-template extraction       │
+ │ Private storage: vehicle papers, odometer photos (60-second signed links)    │
+ └───────────────────────────────────────────────────────────────────────────────┘
+
+ A day in the agency:
+ Morning stock open ─> trips assigned ─> deliveries on phones ─> cashless settlement
+      ─> empties back to godown ─> blind closing count ─> manager locks the day
+      ─> statutory registers and A4 print-outs generated from the same records
+```
+
+
 - **Frontend:** Vite + Modular Vanilla ES6+ JS + HTML5 + CSS3 (no external CDNs; high-contrast B&W A4 Portrait & Landscape `@media print` PDF export).
 - **Static Edge Hosting (Cloudflare Pages Free Tier):**
   - `public/robots.txt` blocks all search crawlers (`Disallow: /`).
